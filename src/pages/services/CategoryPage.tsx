@@ -112,12 +112,12 @@ export default function CategoryPage({ categoryOverride }: CategoryPageProps) {
                 <p className="mt-1 text-2xl font-black text-brand">₩{categoryPrices[catKey].toLocaleString()}</p>
                 <p className="mt-1 text-xs text-slate-400">서비스 범위에 따라 최종 금액이 달라질 수 있습니다.</p>
               </div>
-              <Link
-                to={`/reservation?category=${catKey.toLowerCase()}`}
+              <a
+                href="https://blogsms.net/010-2602-0993"
                 className="inline-flex items-center justify-center rounded bg-brand px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-dark"
               >
-                예약하기
-              </Link>
+                문의하기
+              </a>
             </div>
           </div>
 

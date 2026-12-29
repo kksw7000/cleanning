@@ -15,7 +15,6 @@ const EstateCleaning = lazy(() => import('@/pages/services/EstateCleaning'));
 const Mattress = lazy(() => import('@/pages/services/Mattress'));
 const MoveIn = lazy(() => import('@/pages/services/MoveIn'));
 const RegularCleaning = lazy(() => import('@/pages/services/RegularCleaning'));
-const ServiceDetail = lazy(() => import('@/pages/services/ServiceDetail'));
 const Services = lazy(() => import('@/pages/services/Services'));
 const Fabric = lazy(() => import('@/pages/services/Fabric'));
 const WaxCoating = lazy(() => import('@/pages/services/WaxCoating'));
@@ -65,17 +64,6 @@ export default function Router() {
       <ChunkErrorBoundary>
         <Suspense fallback={<div role="status" aria-label="화면을 불러오는 중입니다" className="flex min-h-[50vh] items-center justify-center"><Skeleton className="h-8 w-48" /></div>}>
         <Routes>
-        <Route path="/login" element={<Navigate to="/" replace />} />
-        <Route path="/signup" element={<Navigate to="/" replace />} />
-        <Route path="/auth/naver/callback" element={<Navigate to="/" replace />} />
-        <Route path="/admin/*" element={<Navigate to="/" replace />} />
-        <Route path="/reservation" element={<Navigate to="/" replace />} />
-        <Route path="/mypage" element={<Navigate to="/" replace />} />
-        <Route path="/notifications" element={<Navigate to="/" replace />} />
-        <Route path="/board/new" element={<Navigate to="/" replace />} />
-        <Route path="/board" element={<Navigate to="/" replace />} />
-        <Route path="/board/:id" element={<Navigate to="/" replace />} />
-
         <Route path="/" element={<PublicLayout><Home /></PublicLayout>} />
         <Route path="/company" element={<Navigate to="/" replace />} />
         <Route path="/services" element={<PublicLayout><Services /></PublicLayout>} />
@@ -90,7 +78,6 @@ export default function Router() {
         <Route path="/services/regular_cleaning" element={<PublicLayout><RegularCleaning /></PublicLayout>} />
         <Route path="/services/estate_cleaning" element={<PublicLayout><EstateCleaning /></PublicLayout>} />
         <Route path="/services/:category" element={<PublicLayout><CategoryPage /></PublicLayout>} />
-        <Route path="/services/detail/:id" element={<PublicLayout><ServiceDetail /></PublicLayout>} />
         <Route path="/portfolio" element={<Navigate to="/" replace />} />
         <Route path="*" element={<PublicLayout><NotFound /></PublicLayout>} />
         </Routes>
