@@ -14,7 +14,7 @@ export type ServiceCategory =
 export const categoryLabels: Record<ServiceCategory, string> = {
   MATTRESS: '매트리스',
   FABRIC: '패브릭 소파 청소',
-  MOVE_IN: '입주 청소',
+  MOVE_IN: '쓰레기집 청소',
   APPLIANCE: '에어컨·세탁기',
   CONSTRUCTION: '준공 청소',
   COMMERCIAL: '상업 공간 청소',

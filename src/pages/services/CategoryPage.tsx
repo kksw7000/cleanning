@@ -21,25 +21,12 @@ const categoryDescriptions: Record<ServiceCategory, string> = {
   ESTATE_CLEANING: '유품과 생활용품을 세심하게 분류·정리하고 공간을 깨끗하게 정돈해 드립니다.',
 };
 
-/** 카테고리 화면에 표시할 기본 가격이며, 유품 정리는 요청에 따라 합리적인 시작가로 설정합니다. */
-const categoryPrices: Record<ServiceCategory, number> = {
-  MATTRESS: 89000,
-  FABRIC: 95000,
-  MOVE_IN: 150000,
-  APPLIANCE: 70000,
-  CONSTRUCTION: 120000,
-  COMMERCIAL: 300000,
-  WAX_COATING: 100000,
-  REGULAR_CLEANING: 90000,
-  ESTATE_CLEANING: 180000,
-};
-
 /** 공통 카테고리 화면을 특정 경로에 재사용할 때 선택적으로 고정 분류를 전달합니다. */
 interface CategoryPageProps {
   categoryOverride?: ServiceCategory;
 }
 
-/** 카테고리 소개, 기본 가격과 Before/After 슬라이더를 표시합니다. */
+/** 카테고리 소개와 Before/After 슬라이더를 표시합니다. */
 export default function CategoryPage({ categoryOverride }: CategoryPageProps) {
   const { category } = useParams<{ category: string }>();
   const catKey = categoryOverride ?? (category?.toUpperCase() as ServiceCategory) ?? null;
@@ -104,21 +91,6 @@ export default function CategoryPage({ categoryOverride }: CategoryPageProps) {
             </div>
             <h1 className="text-3xl font-black leading-tight text-brand sm:text-4xl">{categoryLabels[catKey]}</h1>
             <p className="mt-5 text-sm leading-7 text-slate-600 sm:text-base whitespace-pre-line">{categoryDescriptions[catKey]}</p>
-            <p className="mt-2 text-xs text-slate-400">문의는 오른쪽 아래 아이콘으로 해주세요.</p>
-
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
-              <div>
-                <p className="text-xs font-semibold text-slate-500">기본 서비스 가격</p>
-                <p className="mt-1 text-2xl font-black text-brand">₩{categoryPrices[catKey].toLocaleString()}</p>
-                <p className="mt-1 text-xs text-slate-400">서비스 범위에 따라 최종 금액이 달라질 수 있습니다.</p>
-              </div>
-              <a
-                href="https://blogsms.net/010-2602-0993"
-                className="inline-flex items-center justify-center rounded bg-brand px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-dark"
-              >
-                문의하기
-              </a>
-            </div>
           </div>
 
           <div className="order-1 h-full min-w-0 lg:order-2">
