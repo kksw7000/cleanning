@@ -1,14 +1,11 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { formatBoardDate, getBoards } from '@/features/board/BoardApi';
-import { useAuthStore } from '@/store/authStore';
 import Skeleton from '@/components/Skeleton';
 
 /** 백엔드 게시글 목록을 검색하고 페이지 단위로 보여줍니다. */
 export default function BoardList() {
-  const { isLoggedIn } = useAuthStore();
-  const navigate = useNavigate();
   const [searchInput, setSearchInput] = useState('');
   const [keyword, setKeyword] = useState('');
   const [page, setPage] = useState(0);
@@ -25,9 +22,6 @@ export default function BoardList() {
           <div className="text-center">
             <p className="text-xs font-semibold tracking-[0.2em] text-slate-400 mb-3">커뮤니티</p>
             <h1 className="text-4xl md:text-5xl font-black">게시판</h1>
-          </div>
-          <div className="md:absolute md:right-6 md:top-1/2 md:-translate-y-1/2">
-            <button onClick={() => isLoggedIn ? navigate('/board/new') : navigate('/login', { state: { from: '/board/new' } })} className="px-5 py-2 bg-white text-[#0B1F3A] font-bold rounded text-sm hover:bg-slate-100 transition-colors">+ 새 글 작성</button>
           </div>
         </div>
       </div>

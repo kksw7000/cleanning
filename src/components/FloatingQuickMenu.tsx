@@ -35,7 +35,7 @@ export default function FloatingQuickMenu() {
           aria-hidden={!isOpen}
           className={`flex origin-bottom flex-col gap-3 overflow-hidden transition-[max-height,opacity,transform,margin] duration-200 ${
             isOpen
-              ? 'mb-3 max-h-[174px] scale-y-100 opacity-100'
+              ? 'mb-3 max-h-[116px] scale-y-100 opacity-100'
               : 'pointer-events-none mb-0 max-h-0 scale-y-0 opacity-0'
           }`}
         >
@@ -44,9 +44,10 @@ export default function FloatingQuickMenu() {
             aria-label="문자 상담"
             title="문자 상담"
             tabIndex={isOpen ? 0 : -1}
-            className="flex h-[30px] w-[30px] items-center justify-center rounded-full bg-blue-600 text-white shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:h-[50px] sm:w-[50px]"
+            className="flex h-14 min-w-32 items-center justify-center gap-2 rounded-full bg-blue-600 px-5 text-base font-bold text-white shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:h-16 sm:min-w-40 sm:px-6 sm:text-lg"
           >
-            <MessageSquareText aria-hidden="true" className="h-4 w-4 sm:h-6 sm:w-6" />
+            <MessageSquareText aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6" />
+            문자 상담
           </a>
           <a
             href="https://open.kakao.com/o/swypp6wc"
@@ -55,20 +56,10 @@ export default function FloatingQuickMenu() {
             aria-label="카카오톡 채널 상담 (새 탭)"
             title="카카오톡 채널 상담"
             tabIndex={isOpen ? 0 : -1}
-            className="flex h-[30px] w-[30px] items-center justify-center rounded-full bg-[#795548] shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#795548] sm:h-[50px] sm:w-[50px]"
+            className="flex h-14 min-w-32 items-center justify-center gap-2 rounded-full bg-[#795548] px-5 text-base font-bold text-white shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#795548] sm:h-16 sm:min-w-40 sm:px-6 sm:text-lg"
           >
-            <img src="/images/kakaoicon.svg" alt="" aria-hidden="true" className="h-[18px] w-[18px] sm:h-[26px] sm:w-[26px]" />
-          </a>
-          <a
-            href="https://blog.naver.com/colorous"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="네이버 블로그 (새 탭)"
-            title="네이버 블로그"
-            tabIndex={isOpen ? 0 : -1}
-            className="flex h-[30px] w-[30px] items-center justify-center rounded-full bg-[#03C75A] text-white shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#03C75A] sm:h-[50px] sm:w-[50px]"
-          >
-            <img src="/images/naver.svg" alt="" aria-hidden="true" className="h-4 w-4 brightness-0 invert sm:h-6 sm:w-6" />
+            <img src="/images/kakaoicon.svg" alt="" aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6" />
+            카톡 상담
           </a>
         </div>
         <button
@@ -83,9 +74,10 @@ export default function FloatingQuickMenu() {
               setIsTouchOpen((open) => !open);
             }
           }}
-          className="flex h-[30px] w-[30px] items-center justify-center rounded-full bg-slate-800 text-white shadow-lg transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-800 sm:h-[50px] sm:w-[50px]"
+          className="flex h-14 min-w-32 items-center justify-center gap-2 rounded-full bg-slate-800 px-5 text-base font-bold text-white shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-800 sm:h-16 sm:min-w-40 sm:px-6 sm:text-lg"
         >
-          <MessageCircleMore aria-hidden="true" className="h-4 w-4 sm:h-6 sm:w-6" />
+          <MessageCircleMore aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6" />
+          문의하기
         </button>
       </div>
     </nav>
